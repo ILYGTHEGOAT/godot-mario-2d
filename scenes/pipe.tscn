@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://pipe001"]
+
+[ext_resource type="Script" path="res://scripts/pipe.gd" id="1_pipe"]
+
+[node name="Pipe" type="StaticBody2D"]
+script = ExtResource("1_pipe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(0, 0.67, 0, 1)
+
+[node name="Top" type="ColorRect" parent="Visual"]
+offset_left = -28.0
+offset_top = -44.0
+offset_right = 28.0
+offset_bottom = -24.0
+color = Color(0, 0.8, 0, 1)

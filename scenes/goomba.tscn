@@ -1,0 +1,73 @@
+[gd_scene load_steps=4 format=3 uid="uid://goomba001"]
+
+[ext_resource type="Script" path="res://scripts/goomba.gd" id="1_goomba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goomba"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(18, 18)
+
+[node name="Goomba" type="CharacterBody2D"]
+script = ExtResource("1_goomba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_goomba")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="Visual"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.55, 0.27, 0.07, 1)
+
+[node name="Head" type="ColorRect" parent="Visual"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 0.0
+color = Color(0.4, 0.2, 0.05, 1)
+
+[node name="EyeL" type="ColorRect" parent="Visual"]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = -2.0
+offset_bottom = -2.0
+color = Color(1, 1, 1, 1)
+
+[node name="EyeR" type="ColorRect" parent="Visual"]
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = -2.0
+color = Color(1, 1, 1, 1)
+
+[node name="PupilL" type="ColorRect" parent="Visual"]
+offset_left = -4.0
+offset_top = -5.0
+offset_right = -2.0
+offset_bottom = -3.0
+color = Color(0, 0, 0, 1)
+
+[node name="PupilR" type="ColorRect" parent="Visual"]
+offset_left = 4.0
+offset_top = -5.0
+offset_right = 6.0
+offset_bottom = -3.0
+color = Color(0, 0, 0, 1)
+
+[node name="Frown" type="ColorRect" parent="Visual"]
+offset_left = -4.0
+offset_top = -1.0
+offset_right = 4.0
+offset_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="HitArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("RectangleShape2D_hit")
+
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

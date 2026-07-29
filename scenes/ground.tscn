@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://ground001"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(32, 32)
+
+[node name="Ground" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Dirt" type="ColorRect" parent="Visual"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0.78, 0.3, 0.05, 1)
+
+[node name="Grass" type="ColorRect" parent="Visual"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = -12.0
+color = Color(0, 0.67, 0, 1)
